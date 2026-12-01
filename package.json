@@ -1,0 +1,13 @@
+{
+  "name": "message-broker-producer-quota-throttle-validator",
+  "version": "1.0.0",
+  "description": "验证生产者配额、限流和背压状态（所有 broker 状态均为模拟）",
+  "type": "module",
+  "engines": {
+    "node": ">=24.16.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "validate": "node src/cli.js"
+  }
+}

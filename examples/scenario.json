@@ -1,0 +1,14 @@
+{
+  "windowMs": 1000,
+  "now": 2500,
+  "quotas": [{ "tenant": "tenant-a", "bytesPerSecond": 1000 }],
+  "events": [
+    { "type": "submit", "producerId": "p1", "tenant": "tenant-a", "partition": 0, "bytes": 600, "at": 0, "requestId": "r1" },
+    { "type": "submit", "producerId": "p1", "tenant": "tenant-a", "partition": 1, "bytes": 500, "at": 100, "requestId": "r2" },
+    { "type": "feedback", "tenant": "tenant-a", "partition": 0, "requestId": "r1", "throttleTimeMs": 500, "respondedAt": 150, "requestAt": 0 },
+    { "type": "submit", "producerId": "p1", "tenant": "tenant-a", "partition": 2, "bytes": 200, "at": 200, "requestId": "r3" },
+    { "type": "submit", "producerId": "p1", "tenant": "tenant-a", "partition": 2, "bytes": 200, "at": 250, "requestId": "r3-retry", "retryOf": "r3" },
+    { "type": "feedback", "tenant": "tenant-a", "partition": 1, "requestId": "r2", "throttleTimeMs": 100, "respondedAt": 300, "requestAt": 100 },
+    { "type": "submit", "producerId": "p1", "tenant": "tenant-a", "partition": 0, "bytes": 300, "at": 1100, "requestId": "r4" }
+  ]
+}
